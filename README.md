@@ -1,16 +1,7 @@
-# Genova Food & Places – Guida da Anna's Home (24–27 Dic)
+# Genova & Riviera Companion · Anna's Home (24–27 Dic)
 
-Web app statica moderna (zero dipendenze di build, pronta per **GitHub Pages**) con i **35 luoghi** salvati nella lista Google Maps *"Anna’s Reccomendations"*, classificati rispetto all'appartamento **Anna's Home – Salita del Fondaco, 4, 16123 Genova** (`44°24'27.3"N 8°56'00.7"E`).
+Web app mobile-first minimal ospitata su **GitHub Pages** (`https://lucapist.github.io/genova-guida/`) per organizzare il soggiorno a Genova dal **24 al 27 dicembre**:
 
-## Funzionalità
-- **Classifica combinata Vicinanza + Prezzo medio** (oltre a ordinamento puro per distanza a piedi, prezzo crescente/decrescente e rating Google).
-- **Distanze pedonali reali** calcolate lungo i caruggi tramite grafo pedonale OpenStreetMap/OSRM.
-- **Link diretti ai Menù** (pagine menù ufficiali, PDF, menu digitali e listini verificati).
-- **Mappa interattiva Leaflet** con cerchi di distanza a 250 m e 500 m dall'appartamento e apertura diretta del percorso a piedi su Google Maps.
-- **Avvisi festività 24–27 Dicembre** (es. chiusure natalizie segnalate dai locali) e riepilogo modalità di self check-in (senza dati sensibili o token privati).
-
-## Pubblicazione su GitHub Pages
-Il repository include già il workflow automatico `.github/workflows/deploy.yml`:
-1. Crea un repository su GitHub (es. `genova-guida`) e fai push del branch `main`.
-2. Su GitHub vai in **Settings → Pages → Build and deployment** e seleziona **Source: GitHub Actions** (oppure **Deploy from a branch → `main` / `/ (root)`**).
-3. Il sito sarà immediatamente raggiungibile su `https://<tuo-username>.github.io/<nome-repo>/`.
+- **Il Tuo Viaggio:** dettagli self check-in dell'appartamento (*Salita del Fondaco, 4*), prenotazioni confermate con orari, note promozionali/tolleranza, distanze a piedi e link ufficiali (*Trattoria Pizzeria San Giorgio* Gio 24/12 ore 19:30 e *Old Wild West Genova Porto* Ven 25/12 ore 19:45), più **agenda interattiva modificabile da smartphone** con condivisione via link WhatsApp.
+- **Tour & Gite a Piedi:** piano di esplorazione di **Genova in 3 giorni** + itinerari giornalieri completi per **Nizza**, **Monte Carlo** e **Cannes**, ciascuno con mappa interattiva del giro a piedi, apertura del percorso multi-tappa su Google Maps, posti per colazione, soste per bere/stuzzicare e spiegazione storica dei palazzi.
+- **Locali & Menù (35):** classifica interattiva per **vicinanza a piedi + prezzo medio** di tutti i 35 locali di *"Anna's Recommendations"* con link diretti ai menù verificati.

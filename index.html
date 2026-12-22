@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- MANDATORY: Declare support for both light and dark themes -->
   <meta name="color-scheme" content="light dark">
   <script>
@@ -10,30 +10,37 @@
       document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
     } catch {}
   </script>
-  <title>Genova Food & Places · Classifica da Anna's Home (24–27 Dic)</title>
-  <meta name="description" content="Classifica interattiva per vicinanza a Salita del Fondaco 4, prezzo medio e link ai menù dei 35 luoghi consigliati a Genova.">
+  <title>Genova &amp; Riviera · Il Tuo Viaggio (24–27 Dic)</title>
+  <meta name="description" content="Companion app mobile-first per il soggiorno a Genova (24-27 Dic): appartamento, prenotazioni, tour a piedi Genova 3 giorni, Nizza, Monte Carlo, Cannes e classifica locali.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <!-- Header compatto minimal -->
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
-        <span class="brand-badge" aria-hidden="true">GE</span>
+        <span class="brand-dot" aria-hidden="true"></span>
         <div>
-          <p class="eyebrow">24 – 27 Dicembre · Guida Soggiorno</p>
-          <h1>Genova da <span>Anna’s Home</span></h1>
+          <p class="eyebrow">24 – 27 Dic · 3 Ospiti</p>
+          <h1>Genova <span>Companion</span></h1>
         </div>
       </div>
 
-      <div class="topbar-actions">
-        <button type="button" id="openStayBtn" class="btn btn-subtle">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          <span>Appartamento &amp; Check-in</span>
-        </button>
+      <!-- Navigazione desktop (su mobile diventa bottom bar) -->
+      <nav class="desktop-nav" aria-label="Sezioni principali">
+        <button type="button" class="nav-link" data-nav="viaggio" aria-current="page">Il Tuo Viaggio</button>
+        <button type="button" class="nav-link" data-nav="tour">Tour &amp; Gite</button>
+        <button type="button" class="nav-link" data-nav="locali">Locali &amp; Menù</button>
+      </nav>
 
-        <button type="button" id="themeToggle" class="btn btn-icon" aria-label="Cambia tema chiaro/scuro" title="Cambia tema">
+      <div class="topbar-actions">
+        <button type="button" id="quickAddTopBtn" class="btn btn-primary btn-sm">
+          <span aria-hidden="true">＋</span>
+          <span>Aggiungi</span>
+        </button>
+        <button type="button" id="themeToggle" class="btn btn-icon" aria-label="Cambia tema chiaro o scuro" title="Cambia tema">
           <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
@@ -41,207 +48,322 @@
     </div>
   </header>
 
-  <main class="container main-content">
-    <!-- Hero riepilogo appartamento + statistiche rapide -->
-    <section class="hero-card" aria-label="Punto di partenza e riepilogo">
-      <div class="hero-info">
-        <div class="pill-row">
-          <span class="pill pill-accent">📍 Base: Salita del Fondaco, 4 (Centro Storico)</span>
-          <span class="pill">Check-in: Gio 24 Dic · 14:30</span>
-          <span class="pill">Check-out: Dom 27 Dic · 11:00</span>
-        </div>
-        <h2>Classifica dei 35 posti di <em>“Anna’s Recommendations”</em></h2>
-        <p class="hero-desc">
-          Distanze pedonali reali calcolate tra i caruggi dal portone del tuo appartamento Booking
-          (<code>44°24'27.3"N 8°56'00.7"E</code>), con fascia di prezzo medio a persona e link diretto ai menù trovati online.
-        </p>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-box">
-          <span class="stat-num" id="statUnder5">13</span>
-          <span class="stat-label">Entro 5 min a piedi</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-num" id="statMenus">28</span>
-          <span class="stat-label">Con Menù / Listino</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-num" id="statCheap">12</span>
-          <span class="stat-label">Sotto i 15 € medi</span>
-        </div>
-      </div>
-    </section>
+  <main class="container app-main">
 
-    <!-- Mappa interattiva -->
-    <section class="map-section" aria-label="Mappa interattiva dei luoghi">
-      <div class="section-header">
+    <!-- =========================================================
+         SEZIONE 1: IL TUO VIAGGIO (Appartamento, Prenotazioni, Diario Smartphone)
+         ========================================================= -->
+    <section id="sec-viaggio" class="app-section" aria-label="Il Tuo Viaggio">
+      <!-- Card Appartamento Minimal -->
+      <article class="apt-card">
+        <div class="apt-head">
+          <div>
+            <span class="tag tag-home">🏠 Base Soggiorno · Confermata</span>
+            <h2>Anna’s Home – Boutique Apartment</h2>
+            <p class="apt-addr">Salita del Fondaco, 4 · 16123 Genova (Centro Storico)</p>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=44.4075833,8.9335278" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">
+            Mappa Casa ↗
+          </a>
+        </div>
+
+        <div class="apt-grid">
+          <div class="apt-box">
+            <span class="apt-k">Check-in</span>
+            <strong>Gio 24 Dic · dalle 14:30</strong>
+            <small>Self check-in con cassaforte sul posto (codice e foto via Booking)</small>
+          </div>
+          <div class="apt-box">
+            <span class="apt-k">Check-out</span>
+            <strong>Dom 27 Dic · entro le 11:00</strong>
+            <small>Deposito bagagli DEMA a 152 m (Piazza San Matteo 16B)</small>
+          </div>
+        </div>
+      </article>
+
+      <!-- Azioni rapide Diario Smartphone + Condivisione tra i 3 viaggiatori -->
+      <div class="planner-bar">
         <div>
-          <h3>Mappa Interattiva &amp; Raggio Pedonale</h3>
-          <p class="muted">Cerchi a 250 m e 500 m da Salita del Fondaco 4 · Clicca un pin per i dettagli</p>
+          <h3 class="sec-title">Agenda &amp; Prenotazioni</h3>
+          <p class="muted">Le tue cene confermate + le tappe o gite che aggiungi da smartphone</p>
         </div>
-        <div class="map-controls">
-          <button type="button" id="centerAptBtn" class="btn btn-subtle btn-sm">Centra su Casa</button>
-          <button type="button" id="fitAllBtn" class="btn btn-subtle btn-sm">Mostra tutti (Genova)</button>
-          <button type="button" id="toggleMapBtn" class="btn btn-subtle btn-sm" aria-expanded="true">Comprimi mappa</button>
+        <div class="planner-actions">
+          <button type="button" id="addCustomItemBtn" class="btn btn-primary btn-sm">＋ Nuova tappa / gita</button>
+          <button type="button" id="sharePlanBtn" class="btn btn-subtle btn-sm" title="Crea link con le tue aggiunte per inviarlo su WhatsApp">📲 Condividi piano</button>
         </div>
       </div>
-      <div id="mapContainer" class="map-wrapper">
-        <div id="map" role="application" aria-label="Mappa di Genova con appartamento e locali"></div>
+
+      <!-- Scorciatoie 1-tap per pianificare una gita o un tour -->
+      <div class="quick-presets">
+        <span class="preset-label">Aggiungi gita rapida:</span>
+        <button type="button" class="chip-ghost" data-quick-tour="montecarlo">🇲🇨 + Gita Monte Carlo</button>
+        <button type="button" class="chip-ghost" data-quick-tour="nizza">🇫🇷 + Gita Nizza</button>
+        <button type="button" class="chip-ghost" data-quick-tour="cannes">🇫🇷 + Gita Cannes</button>
+        <button type="button" class="chip-ghost" data-open-tour="genova-g1">🧭 Vedi piano Genova 3 giorni →</button>
       </div>
+
+      <!-- Timeline Giornaliera (24, 25, 26, 27 Dic) -->
+      <div id="tripTimeline" class="timeline-stack"></div>
     </section>
 
-    <!-- Barra Controlli: Ordinamento, Filtri, Ricerca, Vista -->
-    <section class="controls-panel" aria-label="Ordinamento e filtri">
-      <div class="controls-top">
-        <div class="search-field">
-          <label for="searchInput" class="visually-hidden">Cerca locale, piatto o via</label>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="search" id="searchInput" placeholder="Cerca nome, pesto, focaccia, pizza, via…">
-        </div>
 
-        <div class="control-group">
-          <label for="sortSelect">Ordina per:</label>
-          <select id="sortSelect">
-            <option value="distance_price" selected>Vicinanza + Prezzo medio (Consigliato)</option>
-            <option value="distance">Solo Vicinanza (dal più vicino)</option>
-            <option value="price_asc">Prezzo medio (dal più economico €)</option>
-            <option value="price_desc">Prezzo medio (dal più alto €€€)</option>
-            <option value="rating">Valutazione Google (★)</option>
-          </select>
-        </div>
-
-        <div class="control-group">
-          <label for="priceFilter">Prezzo:</label>
-          <select id="priceFilter">
-            <option value="all"> Tutte le fasce </option>
-            <option value="1">€ · Economico (≤ 15 €)</option>
-            <option value="2">€€ · Medio (16 – 30 €)</option>
-            <option value="3">€€€ · Ristorante (31+ €)</option>
-          </select>
-        </div>
-
-        <div class="view-switch" role="group" aria-label="Modalità di visualizzazione">
-          <button type="button" id="viewCardsBtn" class="btn-seg active" aria-pressed="true">Schede</button>
-          <button type="button" id="viewTableBtn" class="btn-seg" aria-pressed="false">Tabella</button>
+    <!-- =========================================================
+         SEZIONE 2: TOUR A PIEDI (Genova 3 Giorni + Nizza + Monte Carlo + Cannes)
+         ========================================================= -->
+    <section id="sec-tour" class="app-section" hidden aria-label="Tour a piedi e gite giornaliere">
+      <div class="tour-intro">
+        <div>
+          <h2 class="sec-title">Esplora a Piedi · Genova &amp; Costa Azzurra</h2>
+          <p class="muted">Giri pedonali con mappa del percorso, colazioni, soste per bere/stuzzicare e storia dei palazzi</p>
         </div>
       </div>
 
-      <div class="controls-bottom">
-        <div class="category-chips" role="group" aria-label="Filtra per categoria">
+      <!-- Selettore orizzontale scorrevole touch-first -->
+      <div class="tour-selector-wrap">
+        <div id="tourSelector" class="tour-selector" role="group" aria-label="Scegli itinerario"></div>
+      </div>
+
+      <!-- Header attivo del Tour selezionato -->
+      <article class="tour-hero" id="tourHeroCard">
+        <div class="tour-hero-top">
+          <div>
+            <span class="tag tag-accent" id="tourScopeTag">Genova · Giorno 1</span>
+            <h3 id="tourTitle">Caruggi, Feudo Doria &amp; Porto Antico</h3>
+            <p id="tourSubtitle" class="muted"></p>
+          </div>
+          <div class="tour-hero-btns">
+            <a id="tourGoogleMapsBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              🗺️ Apri giro a piedi su Maps ↗
+            </a>
+            <button type="button" id="scheduleTourBtn" class="btn btn-subtle btn-sm">
+              ＋ Salva nel mio viaggio
+            </button>
+          </div>
+        </div>
+
+        <div class="tour-meta-pills">
+          <span class="meta-pill" id="tourDurationPill">⏱️ 3,5 ore</span>
+          <span class="meta-pill" id="tourDistancePill">🚶 3,2 km</span>
+        </div>
+
+        <p class="tour-logistics" id="tourLogistics"></p>
+
+        <!-- Mappa del giro a piedi -->
+        <div class="tour-map-box">
+          <div id="tourMap" role="application" aria-label="Mappa del giro a piedi con tappe numerate"></div>
+          <div class="map-legend">
+            <span><i class="dot dot-poi"></i> Palazzo / Punto d’interesse</span>
+            <span><i class="dot dot-colazione"></i> Colazione</span>
+            <span><i class="dot dot-stuzzicare"></i> Bere &amp; Stuzzicare</span>
+            <span><i class="dot dot-pasto"></i> Cena prenotata</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Lista tappe passo-passo del giro a piedi -->
+      <div id="tourStopsList" class="stops-list"></div>
+    </section>
+
+
+    <!-- =========================================================
+         SEZIONE 3: CLASSIFICA LOCALI & MENÙ (35 luoghi di Anna's Recommendations)
+         ========================================================= -->
+    <section id="sec-locali" class="app-section" hidden aria-label="Classifica locali per vicinanza e prezzo">
+      <div class="locali-head">
+        <div>
+          <h2 class="sec-title">35 Locali Consigliati da Anna</h2>
+          <p class="muted">Distanze reali a piedi da <strong>Salita del Fondaco 4</strong>, prezzi medi e link menù</p>
+        </div>
+        <button type="button" id="togglePlacesMapBtn" class="btn btn-subtle btn-sm" aria-expanded="false">
+          🗺️ Mostra mappa locali
+        </button>
+      </div>
+
+      <!-- Mappa locali (collassabile su mobile per dare priorità immediata alla lista) -->
+      <div id="placesMapWrap" class="places-map-wrap" hidden>
+        <div class="places-map-toolbar">
+          <span class="muted">Cerchi a 250 m e 500 m da casa</span>
+          <div style="display:flex; gap:0.4rem;">
+            <button type="button" id="centerAptBtn" class="btn btn-subtle btn-xs">Centra Casa</button>
+            <button type="button" id="fitAllBtn" class="btn btn-subtle btn-xs">Tutta Genova</button>
+          </div>
+        </div>
+        <div id="placesMap" role="application" aria-label="Mappa dei 35 locali a Genova"></div>
+      </div>
+
+      <!-- Controlli Minimal Mobile-First -->
+      <div class="controls-panel">
+        <div class="controls-row">
+          <div class="search-field">
+            <label for="searchInput" class="visually-hidden">Cerca locale, piatto o via</label>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="searchInput" placeholder="Cerca focaccia, pesto, pizza, nome…">
+          </div>
+
+          <div class="select-row">
+            <label for="sortSelect" class="visually-hidden">Ordina classifica per</label>
+            <select id="sortSelect">
+              <option value="distance_price" selected>Ordina: Vicinanza + Prezzo</option>
+              <option value="distance">Ordina: Solo Vicinanza</option>
+              <option value="price_asc">Ordina: Prezzo (€ → €€€)</option>
+              <option value="price_desc">Ordina: Prezzo (€€€ → €)</option>
+              <option value="rating">Ordina: Rating Google ★</option>
+            </select>
+
+            <label for="priceFilter" class="visually-hidden">Filtra fascia prezzo</label>
+            <select id="priceFilter">
+              <option value="all">Tutti i prezzi</option>
+              <option value="1">€ (≤ 15 €)</option>
+              <option value="2">€€ (16–30 €)</option>
+              <option value="3">€€€ (31+ €)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Scroller orizzontale categorie -->
+        <div class="chips-scroller" role="group" aria-label="Filtra categoria">
           <button type="button" class="chip active" data-group="all" aria-pressed="true">Tutti (35)</button>
-          <button type="button" class="chip" data-group="ristoranti" aria-pressed="false">Trattorie &amp; Ristoranti</button>
-          <button type="button" class="chip" data-group="focaccia_pasta" aria-pressed="false">Focaccia, Pasta &amp; Street Food</button>
-          <button type="button" class="chip" data-group="pizzerie" aria-pressed="false">Pizzerie &amp; Recco</button>
-          <button type="button" class="chip" data-group="burger_pub" aria-pressed="false">Burger &amp; Birrifici</button>
-          <button type="button" class="chip" data-group="aperitivo" aria-pressed="false">Aperitivi &amp; Cocktail</button>
-          <button type="button" class="chip" data-group="dolci" aria-pressed="false">Pasticcerie, Cioccolato &amp; Gelato</button>
+          <button type="button" class="chip" data-group="ristoranti" aria-pressed="false">Trattorie</button>
+          <button type="button" class="chip" data-group="focaccia_pasta" aria-pressed="false">Focaccia &amp; Pasta</button>
+          <button type="button" class="chip" data-group="pizzerie" aria-pressed="false">Pizzerie</button>
+          <button type="button" class="chip" data-group="burger_pub" aria-pressed="false">Burger &amp; Pub</button>
+          <button type="button" class="chip" data-group="aperitivo" aria-pressed="false">Aperitivi</button>
+          <button type="button" class="chip" data-group="dolci" aria-pressed="false">Colazioni &amp; Dolci</button>
         </div>
 
-        <div class="toggles-inline">
-          <label class="check-pill">
-            <input type="checkbox" id="onlyMenuCheck">
-            <span>Solo con link Menù</span>
-          </label>
-          <label class="check-pill">
-            <input type="checkbox" id="onlyFavCheck">
-            <span>★ Preferiti (<span id="favCount">0</span>)</span>
-          </label>
+        <div class="filter-bar-bottom">
+          <div class="toggles-inline">
+            <label class="check-pill">
+              <input type="checkbox" id="onlyMenuCheck">
+              <span>Con Menù</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" id="onlyFavCheck">
+              <span>★ Preferiti (<span id="favCount">0</span>)</span>
+            </label>
+          </div>
+
+          <div class="view-switch" role="group" aria-label="Vista elenco">
+            <button type="button" id="viewCardsBtn" class="btn-seg active" aria-pressed="true">Schede</button>
+            <button type="button" id="viewTableBtn" class="btn-seg" aria-pressed="false">Tabella</button>
+          </div>
         </div>
+      </div>
+
+      <p id="reorder-status" role="status" class="visually-hidden"></p>
+      <p id="resultsSummary" class="results-count"></p>
+
+      <!-- Vista Schede -->
+      <div id="cardsView" class="cards-grid"></div>
+
+      <!-- Vista Tabella -->
+      <div id="tableView" class="table-container" hidden tabindex="0" role="region" aria-label="Tabella comparativa locali">
+        <table class="ranking-table">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Locale</th>
+              <th scope="col">A piedi</th>
+              <th scope="col">Prezzo</th>
+              <th scope="col">Menù &amp; Percorso</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <p>Nessun locale trovato con questi filtri.</p>
+        <button type="button" id="resetFiltersBtn" class="btn btn-primary btn-sm">Mostra tutti</button>
       </div>
     </section>
 
-    <!-- Annuncio accessibile una tantum per riordinamento/filtro -->
-    <p id="reorder-status" role="status" class="visually-hidden"></p>
-
-    <div class="results-bar">
-      <p id="resultsSummary" class="results-count">Mostrando <strong>35</strong> luoghi in ordine di vicinanza e prezzo medio</p>
-      <a href="https://www.google.com/maps/@44.4572243,8.8660888,20546m/data=!3m1!1e3!4m2!11m1!2sBRzK1SONnam7iS62YwwUGLDA25bPPw" target="_blank" rel="noopener noreferrer" class="ext-link">
-        Apri lista originale Google Maps ↗
-      </a>
-    </div>
-
-    <!-- Vista Schede -->
-    <section id="cardsView" class="cards-grid" aria-label="Classifica luoghi"></section>
-
-    <!-- Vista Tabella Compatta -->
-    <section id="tableView" class="table-container" hidden aria-label="Tabella comparativa luoghi">
-      <table class="ranking-table">
-        <thead>
-          <tr>
-            <th scope="col">#</th>
-            <th scope="col">Locale</th>
-            <th scope="col">Distanza a piedi</th>
-            <th scope="col">Prezzo medio</th>
-            <th scope="col">Rating</th>
-            <th scope="col">Menù &amp; Azioni</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
-    </section>
-
-    <div id="emptyState" class="empty-state" hidden>
-      <p>Nessun locale corrisponde ai filtri selezionati.</p>
-      <button type="button" id="resetFiltersBtn" class="btn btn-primary">Azzera filtri</button>
-    </div>
   </main>
 
-  <footer class="site-footer container">
-    <p>
-      Distanze pedonali calcolate da <strong>Salita del Fondaco, 4 (16123 Genova)</strong> tramite rete pedonale OpenStreetMap/OSRM.
-      Prezzi medi stimati a persona su base menù ufficiali e portali gastronomici.
-    </p>
-  </footer>
+  <!-- Navigazione Mobile Fissa in Basso (stile app nativa, con safe-area) -->
+  <nav class="bottom-nav" aria-label="Navigazione mobile">
+    <button type="button" class="bnav-btn" data-nav="viaggio" aria-current="page">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Viaggio</span>
+    </button>
+    <button type="button" class="bnav-btn" data-nav="tour">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+      <span>Tour &amp; Gite</span>
+    </button>
+    <button type="button" class="bnav-btn" data-nav="locali">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+      <span>Locali (35)</span>
+    </button>
+  </nav>
 
-  <!-- Modal Light-Dismiss: Info Appartamento & Soggiorno -->
-  <dialog id="stayDialog" closedby="any" aria-labelledby="stayDialogTitle">
-    <div class="dialog-body">
+  <!-- Dialog Light-Dismiss: Aggiungi / Modifica Tappa dal Telefono -->
+  <dialog id="addPlanDialog" closedby="any" aria-labelledby="addPlanTitle">
+    <form id="addPlanForm" class="dialog-body">
       <div class="dialog-header">
         <div>
-          <p class="eyebrow">Riepilogo Prenotazione</p>
-          <h2 id="stayDialogTitle">Anna’s Home – Boutique Apartment</h2>
+          <p class="eyebrow">Pianifica da Smartphone</p>
+          <h2 id="addPlanTitle">Aggiungi al tuo viaggio</h2>
         </div>
-        <form method="dialog">
-          <button type="submit" class="btn btn-icon" aria-label="Chiudi finestra">✕</button>
-        </form>
+        <button type="button" id="closeAddDialogBtn" class="btn btn-icon" aria-label="Chiudi">✕</button>
       </div>
 
-      <div class="stay-grid">
-        <div class="stay-item">
-          <span class="stay-label">Indirizzo</span>
-          <strong>Salita del Fondaco, 4, 16123 Genova GE</strong>
-          <small>Coordinate: 44°24'27.3"N 8°56'00.7"E (dietro Piazza De Ferrari / Piazza San Matteo)</small>
-        </div>
-        <div class="stay-item">
-          <span class="stay-label">Date Soggiorno</span>
-          <strong>Giovedì 24 Dic – Domenica 27 Dic</strong>
-          <small>Check-in dalle 14:30 · Check-out entro le 11:00</small>
-        </div>
-        <div class="stay-item">
-          <span class="stay-label">Modalità di Accesso</span>
-          <strong>Self Check-in autonomo con cassaforte sul posto</strong>
-          <small>Istruzioni con foto e codice inviate tramite messaggistica Booking.com prima dell'arrivo (nessun obbligo di comunicare l'orario).</small>
-        </div>
-        <div class="stay-item">
-          <span class="stay-label">Consiglio pratico bagagli</span>
-          <strong>DEMA Tourist Office (a 152 m / 2 min a piedi)</strong>
-          <small>In Piazza San Matteo 16B dispone di deposito bagagli custodito se arrivi prima delle 14:30 o riparti la domenica pomeriggio.</small>
-        </div>
+      <input type="hidden" id="planEditId" value="">
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Giorno</span>
+          <select id="planDay" required>
+            <option value="2026-12-24">Gio 24 Dic (Vigilia)</option>
+            <option value="2026-12-25">Ven 25 Dic (Natale)</option>
+            <option value="2026-12-26" selected>Sab 26 Dic (S. Stefano)</option>
+            <option value="2026-12-27">Dom 27 Dic (Partenza)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Orario (opz.)</span>
+          <input type="time" id="planTime" value="10:00">
+        </label>
       </div>
+
+      <label class="field">
+        <span>Tipo di attività</span>
+        <select id="planType">
+          <option value="daytrip">🚆 Gita fuori porta (Nizza / Monte Carlo / Cannes)</option>
+          <option value="food">🍽️ Colazione / Aperitivo / Cena</option>
+          <option value="visit">🏛️ Visita / Palazzo / Biglietto</option>
+          <option value="note">📝 Nota / Promemoria</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Titolo *</span>
+        <input type="text" id="planTitleInput" required placeholder="Es. Gita a Monte Carlo in treno, Colazione da Tagliafico…">
+      </label>
+
+      <label class="field">
+        <span>Dettagli o note (opz.)</span>
+        <textarea id="planNotesInput" rows="2" placeholder="Es. Treno da Piazza Principe ore 08:45, parcheggio, cosa ordinare…"></textarea>
+      </label>
+
+      <label class="field">
+        <span>Link utile / Google Maps / Biglietto (opz.)</span>
+        <input type="url" id="planUrlInput" placeholder="https://…">
+      </label>
 
       <div class="dialog-actions">
-        <a href="https://www.google.com/maps/search/?api=1&query=44.4075833,8.9335278" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-          Apri posizione su Google Maps ↗
-        </a>
-        <form method="dialog">
-          <button type="submit" class="btn btn-subtle">Chiudi</button>
-        </form>
+        <button type="button" id="cancelPlanBtn" class="btn btn-subtle">Annulla</button>
+        <button type="submit" class="btn btn-primary">Salva nel viaggio</button>
       </div>
-    </div>
+    </form>
   </dialog>
+
+  <!-- Toast minimal per feedback mobile -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
   <script src="./data.js" defer></script>
+  <script src="./tours.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>

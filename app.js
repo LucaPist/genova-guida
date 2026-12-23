@@ -33,11 +33,30 @@
   }
 
   function loadCustomItems() {
+    const defaultAnnunziata = {
+      id: "seed-annunziata",
+      day: "2026-12-26",
+      time: "09:15",
+      type: "visit",
+      title: "Slot Libero · Basilica della SS. Annunziata del Vastato",
+      notes: "Piazza della Nunziata, 4 (1,0 km · 14 min a piedi da casa). Capolavoro d'oro del Barocco genovese, ingresso gratuito tutti i giorni 07:30–20:00. Già inclusa anche nel giro a piedi del Giorno 2 (pomeriggio 25/12): puoi tenerla qui o spostarla con ✎!",
+      url: "https://basilicaannunziatadelvastato.it/",
+      tourId: "genova-g2",
+      done: false
+    };
     try {
       const raw = localStorage.getItem("genova_custom_plan_v1");
-      return raw ? JSON.parse(raw) : [];
+      const items = raw ? JSON.parse(raw) : [];
+      if (!localStorage.getItem("genova_seed_annunziata_v1")) {
+        if (!items.some((i) => i.id === "seed-annunziata")) {
+          items.push(defaultAnnunziata);
+        }
+        localStorage.setItem("genova_custom_plan_v1", JSON.stringify(items));
+        localStorage.setItem("genova_seed_annunziata_v1", "1");
+      }
+      return items;
     } catch {
-      return [];
+      return [defaultAnnunziata];
     }
   }
 
@@ -190,7 +209,7 @@
 
   function renderTimelineItemHtml(item) {
     if (item.isFixed) {
-      const tagClass = item.type === "food" ? "tag-accent" : "tag-home";
+      const tagClass = item.type === "food" ? "tag-accent" : item.type === "visit" ? "tag-blue" : "tag-home";
       const menuBtn = item.menuUrl
         ? `<a href="${escapeHtml(item.menuUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-menu btn-xs">📖 ${escapeHtml(item.menuLabel || "Menù")} ↗</a>`
         : "";
@@ -314,7 +333,7 @@
     poi: { badge: "🏛️ Palazzo / Punto d'Interesse", cls: "tag-blue" },
     colazione: { badge: "☕ Colazione & Dolce", cls: "tag-amber" },
     stuzzicare: { badge: "🥂 Bere & Stuzzicare", cls: "tag-home" },
-    pasto: { badge: "🍽️ Cena Prenotata", cls: "tag-accent" }
+    pasto: { badge: "⭐ Tappa Prenotata", cls: "tag-accent" }
   };
 
   function buildTourGoogleMapsUrl(tour) {

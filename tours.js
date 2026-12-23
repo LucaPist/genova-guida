@@ -37,6 +37,22 @@ window.GENOVA_TOURS = {
       directionsUrl: "https://www.google.com/maps/dir/?api=1&origin=44.4075833,8.9335278&destination=44.4086008,8.9289065&travelmode=walking"
     },
     {
+      id: "book-acquario",
+      day: "2026-12-25",
+      time: "09:30",
+      type: "visit",
+      badge: "Prenotato · Natale Mattina",
+      title: "Mattina · Acquario di Genova",
+      subtitle: "Ponte Spinola (Porto Antico), 16128 Genova",
+      party: "3 persone · Ingresso già prenotato",
+      notes: "Aperto anche a Natale (09:00–20:00, ultimo ingresso 18:00). Durata visita completa: circa 2,5 – 3 ore tra Padiglione Cetacei di Renzo Piano, baia degli squali, lamantini e pinguini.",
+      walkInfo: "761 m da casa · 10 min a piedi",
+      officialUrl: "https://www.acquariodigenova.it/",
+      officialLabel: "Sito Ufficiale Acquario",
+      menuUrl: null,
+      directionsUrl: "https://www.google.com/maps/dir/?api=1&origin=44.4075833,8.9335278&destination=44.4101445,8.9262906&travelmode=walking"
+    },
+    {
       id: "book-oww",
       day: "2026-12-25",
       time: "19:45",
@@ -190,94 +206,103 @@ window.GENOVA_TOURS = {
       scope: "genova",
       pill: "Genova · Giorno 2",
       suggestedDay: "2026-12-25",
-      title: "Palazzi dei Rolli UNESCO, Belvedere Castelletto & Carmine",
-      subtitle: "Ideale per Venerdì 25 Dic: architettura monumentale a cielo aperto, panorami dall'alto e cena al Porto",
-      duration: "4,5 – 5 ore con soste",
-      distance: "4,4 km a piedi (+ ascensore storico)",
-      center: [44.4122, 8.9300],
+      title: "Acquario di Genova, Basilica dell'Annunziata, Rolli UNESCO & Castelletto",
+      subtitle: "Venerdì 25 Dic: mattina prenotata all'Acquario, pomeriggio tra oro barocco, Strada Nuova e belvedere, cena al Porto",
+      duration: "Giornata intera (Acquario 2,5–3h + giro a piedi 3,5h)",
+      distance: "4,6 km a piedi (+ ascensore storico)",
+      center: [44.4118, 8.9288],
       zoom: 15,
-      logistics: "Percorso perfetto anche per il giorno di Natale perché i cortili storici, Strada Nuova, Spianata Castelletto e il borgo del Carmine sono musei a cielo aperto sempre accessibili, chiudendo alle 19:45 ai Magazzini del Cotone.",
+      logistics: "Mattina dedicata all'Acquario di Genova già prenotato (a 10 min a piedi da casa). Usciti dall'Acquario l'anello risale senza mai tornare sui propri passi: Via del Campo → Via Balbi → Basilica SS. Annunziata del Vastato → Carmine → Via Garibaldi → Spianata Castelletto, per poi ridiscendere ai Magazzini del Cotone alle 19:45.",
       stops: [
         {
           type: "colazione",
-          time: "09:45",
-          name: "Colazione nei Vicoli: Piazza Soziglia / Via Luccoli",
-          lat: 44.40962,
-          lng: 8.93245,
-          why: "Piazza Soziglia ospita storiche caffetterie ottocentesche (come Klainguti, dove Giuseppe Verdi andava matto per la brioche Falstaff) e su Via Luccoli Il Mugugno serve caffè e brioches fresche sotto volte antiche.",
-          tip: "Il 25 mattina alcuni bar aprono più tardi: tenete in casa un Pandolce Genovese per sicurezza!"
+          time: "08:45",
+          name: "Colazione Natalizia: Vicoli / Piazza Soziglia (o Pandolce a casa)",
+          lat: 44.40863,
+          lng: 8.93223,
+          why: "Prima di scendere al Porto Antico, colazione veloce tra i caruggi o in appartamento con un trancio di Pandolce Genovese basso acquistato in pasticceria il giorno della Vigilia.",
+          tip: "Da Salita del Fondaco 4 bastano 10 minuti a piedi attraverso San Lorenzo e Sottoripa per arrivare all'Acquario."
         },
         {
-          type: "poi",
-          time: "10:30",
-          name: "Piazza delle Fontane Marose",
-          lat: 44.41068,
-          lng: 8.93455,
-          why: "Snodo elegante all'uscita dei vicoli medievali, incorniciato dai primi grandi Palazzi dei Rolli: ammira Palazzo Spinola dei Marmi (1459), rivestito in marmo bianco e pietra nera di Promontorio con cinque nicchie che ospitano le statue degli antenati illustri.",
-          tip: "Il nome deriva dalle antiche fontane 'marose' (ricche d'acqua/ondeggianti) demolite nell'800."
-        },
-        {
-          type: "poi",
-          time: "11:00",
-          name: "Via Garibaldi ('Strada Nuova' – Patrimonio UNESCO)",
-          lat: 44.41125,
-          lng: 8.93255,
-          why: "Tracciata dal 1550 per le famiglie più ricche d'Europa (banchieri della Corona di Spagna), allinea 14 palazzi rinascimentali e barocchi — Palazzo Rosso, Palazzo Bianco, Palazzo Tursi (Municipio, che custodisce il violino di Paganini) e Palazzo Podestà. Facevano parte dei 'Rolli', gli elenchi da cui la Repubblica sorteggiava chi doveva ospitare re, papi e ambasciatori.",
-          tip: "Rubens rimase così folgorato da questa via da pubblicare un libro dei suoi palazzi ad Anversa nel 1622."
-        },
-        {
-          type: "poi",
-          time: "12:15",
-          name: "Ascensore Portello & Spianata Castelletto",
-          lat: 44.41262,
-          lng: 8.93268,
-          why: "Prendi lo storico ascensore pubblico in stile Liberty (1909) da Piazza Portello — come raccontava il poeta Giorgio Caproni ('Quando mi sarò deciso d'andarci, in paradiso ci andrò con l'ascensore di Castelletto') — per sbucare sul belvedere sospeso sopra la distesa di tetti d'ardesia e campanili fino al mare.",
-          tip: "Sul belvedere cercate la chiosco-caffetteria per una granita siciliana con panna o una cioccolata."
+          type: "pasto",
+          time: "09:30",
+          name: "Visita Prenotata: Acquario di Genova (Ponte Spinola)",
+          lat: 44.41014,
+          lng: 8.92629,
+          why: "Il più grande acquario d'Italia e tra i più ricchi di biodiversità in Europa, disegnato da Renzo Piano nel 1992 come lo scafo di una nave ormeggiata nel Porto Antico. Imperdibili il Padiglione Cetacei a cielo aperto, la grande vasca degli squali e pesci sega, i rari lamantini ('sirene dei mari'), i pinguini e la sala immersiva delle meduse.",
+          tip: "Già prenotato per la mattina del 25 dicembre · Calcolate circa 2,5 – 3 ore per goderselo con calma."
         },
         {
           type: "stuzzicare",
-          time: "13:15",
-          name: "Pausa Pranzo Leggera / Focaccia & Burger (Zona Garibaldi / Centro)",
-          lat: 44.41108,
-          lng: 8.93127,
-          why: "Scendendo dalle creuze verso i Quattro Canti di San Francesco trovate Groove (burger artigianali) o, verso Piazza San Matteo/ Porto, La Buca di San Matteo e Panino Marino (verifica sempre l'apertura natalizia a pranzo).",
-          tip: "Per il pranzo del 25 dicembre verificate al mattino quali locali del centro fanno servizio."
+          time: "12:45",
+          name: "Pausa Pranzo / Street Food: Piazza Caricamento & Ponte Calvi",
+          lat: 44.41062,
+          lng: 8.92889,
+          why: "Appena usciti da Ponte Spinola siete davanti a Piazza Caricamento: sosta veloce per un panino gourmet di mare da Panino Marino, una pizza da Savô in Via al Ponte Calvi o i chioschi/locali aperti nell'area del Porto Antico.",
+          tip: "Verificate all'uscita quali insegne del Porto Antico osservano orario continuato per il pranzo di Natale."
+        },
+        {
+          type: "poi",
+          time: "14:00",
+          name: "Via del Campo (La via di Fabrizio De André)",
+          lat: 44.41185,
+          lng: 8.92775,
+          why: "Da Caricamento si imbocca la celebre strada lastricata cantata da Fabrizio De André: al civico 29r si trova la storica vetrina musicale di Via del Campo 29rosso (con la chitarra Esteve appartenuta a Faber), prima di varcare le torri medievali di Porta dei Vacca (1155).",
+          tip: "Oltrepassata Porta dei Vacca basta salire pochi metri per trovarsi all'inizio di Via Balbi."
+        },
+        {
+          type: "poi",
+          time: "14:30",
+          name: "Via Balbi, Università & Palazzo Reale",
+          lat: 44.41485,
+          lng: 8.92615,
+          why: "Monumentale via dei Rolli UNESCO tracciata nel '600 dalla famiglia Balbi: ospita il Palazzo dell'Università (con uno dei più scenografici atri a scalinata con leoni marmorei d'Italia) e Palazzo Reale, residenza sabauda famosa per la Galleria degli Specchi.",
+          tip: "Percorrendola verso Piazza della Nunziata ammirate i portali monumentali dei palazzi nobiliari."
         },
         {
           type: "poi",
           time: "15:15",
-          name: "Borgo Medievale del Carmine & Mercato Liberty",
+          name: "Basilica della Santissima Annunziata del Vastato",
           lat: 44.41435,
-          lng: 8.92885,
-          why: "Un angolo segreto fuori dalle rotte turistiche: un dedalo silenzioso di creuze in mattoni rossi (come Vico dello Zucchero, dove si producevano canditi) attorno alla piazzetta con il piccolo padiglione in ferro e vetro del Mercato del Carmine (1921).",
-          tip: "Sembra un piccolo borgo della Riviera incastonato nel cuore di Genova."
+          lng: 8.92831,
+          why: "Dietro la sobria facciata neoclassica a colonne di Carlo Barabino si cela il più abbagliante capolavoro del Barocco genovese: fondata nel 1520 sull'area del 'Vastato' (la spianata difensiva fuori dalle mura) e ricoperta d'oro dalla famiglia Lomellini, stupisce con tre navate interamente rivestite di oro zecchino, marmi policromi e affreschi illusionistici dei Carlone, Andrea Ansaldo (la celebre cupola), Bernardo Strozzi e Procaccini, lodati da Montesquieu e Charles Dickens.",
+          tip: "Ingresso gratuito tutti i giorni 07:30–20:00 · Perfetta in questo slot pomeridiano (oppure visitabile in slot libero sabato/domenica mattina a 14 min da casa)."
         },
         {
           type: "poi",
-          time: "16:15",
-          name: "Via Balbi, Università & Palazzo Reale",
-          lat: 44.41485,
-          lng: 8.92615,
-          why: "La seconda monumentale via dei Rolli UNESCO, voluta nel '600 dalla famiglia Balbi: ospita il Palazzo dell'Università (con uno dei più spettacolari atri a scalinata con leoni marmorei d'Italia) e Palazzo Reale, residenza sabauda celebre per la Galleria degli Specchi.",
-          tip: "Alla fine di Via Balbi vedrete anche il monumento a Cristoforo Colombo davanti a Piazza Principe."
+          time: "15:55",
+          name: "Borgo Medievale del Carmine & Mercato Liberty",
+          lat: 44.41435,
+          lng: 8.92885,
+          why: "A soli 80 metri dietro Piazza della Nunziata si apre un angolo segreto fuori dalle rotte turistiche: un dedalo silenzioso di creuze in mattoni rossi (come Vico dello Zucchero, dove si producevano canditi) attorno al piccolo padiglione in ferro e vetro del Mercato del Carmine (1921).",
+          tip: "Sembra un piccolo borgo della Riviera nascosto nel cuore della città."
+        },
+        {
+          type: "poi",
+          time: "16:35",
+          name: "Via Garibaldi ('Strada Nuova' UNESCO) & Fontane Marose",
+          lat: 44.41125,
+          lng: 8.93255,
+          why: "Attraverso Via Cairoli entri direttamente nella 'via dei Re' tracciata nel 1550 per i banchieri della Corona di Spagna: 14 palazzi rinascimentali e barocchi (Palazzo Rosso, Palazzo Bianco, Palazzo Tursi col violino di Paganini, Palazzo Podestà) inseriti nei 'Rolli', le liste ufficiali per ospitare papi e sovrani in visita alla Repubblica, fino a Piazza delle Fontane Marose.",
+          tip: "Rubens ne rimase così incantato da pubblicare un volume dedicato ai palazzi di questa strada nel 1622."
         },
         {
           type: "poi",
           time: "17:30",
-          name: "Via del Campo (La via di Fabrizio De André)",
-          lat: 44.41185,
-          lng: 8.92775,
-          why: "Scendendo verso il porto si percorre la storica strada lastricata cantata da Fabrizio De André: al civico 29r si trova la vetrina storica di Via del Campo 29rosso (ex negozio di dischi Gianni Tassio), con la chitarra Esteve appartenuta a Faber.",
-          tip: "Proseguendo arrivate dritti a Porta dei Vacca, antica porta medievale del 1155."
+          name: "Ascensore Portello & Belvedere Spianata Castelletto",
+          lat: 44.41262,
+          lng: 8.93268,
+          why: "Con lo storico ascensore Liberty del 1909 da Piazza Portello (celebrato dal poeta Giorgio Caproni) sali in pochi secondi sul 'balcone' sospeso sopra la distesa di tetti d'ardesia illuminati del centro storico, con vista a 180° fino al mare e alla Lanterna.",
+          tip: "Bellissimo all'ora blu/sera con tutte le luci del porto e dei vicoli accese sotto di voi."
         },
         {
           type: "stuzzicare",
           time: "18:30",
-          name: "Aperitivo Serale: Taggiou / Scurreria / Porto Antico",
+          name: "Aperitivo Serale nei Vicoli: Scurreria / Taggiou",
           lat: 44.40835,
           lng: 8.93156,
-          why: "Sosta per una birra artigianale o un calice di vino prima di incamminarsi lungo le banchine illuminate del Porto Antico verso il Molo Vecchio.",
-          tip: "Calcolate 12–15 minuti di camminata panoramica sul molo per arrivare ai Magazzini del Cotone."
+          why: "Riscendendo nel centro storico, sosta per una birra artigianale o un calice di vino prima di incamminarsi lungo le banchine illuminate del Porto Antico verso il Molo Vecchio.",
+          tip: "Calcolate 12–15 minuti di camminata panoramica sul molo per raggiungere i Magazzini del Cotone."
         },
         {
           type: "pasto",
@@ -285,8 +310,8 @@ window.GENOVA_TOURS = {
           name: "Cena Prenotata: Old Wild West Genova Porto",
           lat: 44.40873,
           lng: 8.92242,
-          why: "Situato negli storici Magazzini del Cotone (1901), ex depositi portuali in stile inglese affacciati sull'imboccatura del porto e con vista diretta sulla Lanterna illuminata di notte. Tavolo confermato per 3 persone alle 19:45.",
-          tip: "Massima puntualità: tolleranza del tavolo di 15 minuti (entro le 20:00)."
+          why: "Situato in fondo agli storici Magazzini del Cotone (1901), ex depositi portuali in stile industriale inglese affacciati sull'imboccatura del porto e sulla Lanterna. Tavolo confermato per 3 persone alle 19:45.",
+          tip: "Massima puntualità: tolleranza massima del tavolo di 15 minuti (arrivo entro le 20:00)."
         }
       ]
     },
